@@ -3,232 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fyde · your documents, under seal</title>
-<meta name="description" content="Fyde is an open-source document vault. It fetches your bills, payslips and statements by itself, encrypts them on your own devices and keeps them in sync.">
+<title>Fyde, an encrypted vault for your paperwork</title>
+<meta name="description" content="Fyde collects your bills, payslips and statements from the sites that issue them, reads and files them on your device, and keeps them end-to-end encrypted. Open source, AGPL v3.">
 <link rel="icon" href="assets/fyde-logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/public_sans_regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <defs>
-    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v4M15 3v4M6.5 7h11v4a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.5l1.7-2M20 20v-4.5h-4.5"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-  </defs>
-</svg>
-
-<header class="wide top">
-  <a class="brand" href="./"><img src="assets/fyde-logo.svg" alt="">Fyde</a>
+<header class="top">
+  <a class="brand" href="./"><img src="assets/fyde-logo.svg" alt="" width="26" height="26">Fyde</a>
   <nav>
-    <a class="optional" href="#sources">Sources</a>
-    <a class="optional" href="#privacy">Privacy</a>
+    <a href="#status">Status</a>
+    <a href="#build">Build it</a>
     <a href="https://github.com/fyde-lab">GitHub</a>
   </nav>
 </header>
 
 <main>
-  <div class="column intro">
-    <p class="tags"><span>Open source</span><span>End-to-end encrypted</span><span>Local-first</span></p>
-    <h1>Your documents, under seal.</h1>
-    <p class="lede">
-      Fyde is a document vault for the paperwork that piles up on a dozen websites: bills,
-      payslips, insurance refunds, tax notices. It goes and gets them for you, encrypts them on
-      your own devices and keeps them in sync. All of it is open source, so you can check that for yourself.
-    </p>
-    <div class="actions">
-      <a class="button primary" href="#get-it">Build it from source</a>
-      <a class="button outlined" href="https://github.com/fyde-lab/application">
-        <svg aria-hidden="true"><use href="#i-github"/></svg>Read the code
-      </a>
+
+<div class="intro">
+  <h1>An encrypted vault for your paperwork, that fills itself.</h1>
+  <p>
+    Every month the same documents land in a dozen places: the electricity bill on the
+    supplier's site, the payslip on the payroll portal, the refund on Ameli, the tax notice on
+    impots.gouv. Fyde signs in to those sites for you, brings the PDFs back, files them, and keeps
+    them encrypted on your phone and computer.
+  </p>
+  <p>
+    It's free software under the AGPL v3. It's also early: there are no installers yet, and an
+    update may still ask you to start a new vault. <a href="#status">What works today</a>.
+  </p>
+</div>
+
+<figure class="hero">
+  <img src="assets/img/vault-home-expanded.webp" width="1600" height="1000"
+       alt="The Fyde vault on desktop: folders for Health, Housing, Taxes and Work, and the latest documents below them">
+</figure>
+
+<section class="prose">
+  <h2>What happens to one bill</h2>
+  <ol class="steps">
+    <li>
+      You add your EDF account once, as a <em>source</em>, and choose a folder for it, say
+      <span class="folder f-housing">Housing › Energy</span>. Your EDF password is encrypted with
+      the rest of the vault.
+    </li>
+    <li>
+      When you run it, Fyde opens EDF's site on your own computer or phone, signs in, and
+      downloads the bills it hasn't seen yet. You can watch each step, or stop it.
+    </li>
+    <li>
+      On the same device, it reads the PDF (with OCR if it's a scan) and pulls out the issuer, the
+      amount and the dates with small local models. Nothing is sent anywhere to be read.
+    </li>
+    <li>
+      The bill is encrypted, then synced through the server to your other devices. The server
+      stores it and passes it on, but it can't open it.
+    </li>
+    <li>
+      Next time you need it, you search <code>edf 2026</code> on any of your devices. Search runs
+      locally, in the text of the documents.
+    </li>
+  </ol>
+</section>
+
+<section class="shots" aria-label="Screens from the app">
+  <figure><img src="assets/img/vault-document-compact.webp" width="640" height="1385" loading="lazy" alt="A document's card: an EDF bill of €84.23, filed in Housing › Energy"><figcaption>A bill, with what was read from it.</figcaption></figure>
+  <figure><img src="assets/img/vault-search-compact.webp" width="640" height="1385" loading="lazy" alt="Search results for 'bill', with the matching words highlighted"><figcaption>Search, on the device.</figcaption></figure>
+  <figure><img src="assets/img/vault-similar-compact.webp" width="640" height="1385" loading="lazy" alt="Documents similar to an EDF bill, ranked by likeness"><figcaption>Similar documents, to tidy in bulk.</figcaption></figure>
+  <figure><img src="assets/img/sources-tab-fetching-compact.webp" width="640" height="1385" loading="lazy" alt="A source run in progress: signed in, downloading 3 of 10 documents"><figcaption>A source fetching, step by step.</figcaption></figure>
+</section>
+<p class="shots-note">These are the real screens, rendered by the app's own screenshot tests from sample data.</p>
+
+<section class="prose" id="server">
+  <h2>What the server can see</h2>
+  <p>
+    The app has a page that lists this. Here it is, as it reads there.
+  </p>
+  <table class="sees">
+    <thead><tr><th>It never sees</th><th>It does see</th></tr></thead>
+    <tbody>
+      <tr><td>what your documents say</td><td>your username and your plan</td></tr>
+      <tr><td>their names, amounts and folders</td><td>how much encrypted data you store</td></tr>
+      <tr><td>the logins you give your sources</td><td>when you upload and sync</td></tr>
+      <tr><td>your password, or your recovery key</td><td>the names of your signed-in devices</td></tr>
+      <tr><td></td><td>which sources you turned on (not their logins)</td></tr>
+    </tbody>
+  </table>
+  <p>
+    You sign in with <a href="https://datatracker.ietf.org/doc/rfc9807/">OPAQUE</a>, which proves
+    you know your password without sending it. If you forget it, a 24-word recovery key brings the
+    vault back. If you lose both, the vault is gone: there's no reset, because there's no copy of
+    the key anywhere but your devices.
+  </p>
+</section>
+
+<section class="prose" id="status">
+  <h2>Status</h2>
+  <div class="two">
+    <div>
+      <h3>Works today</h3>
+      <ul>
+        <li>Desktop (Linux, macOS, Windows), Android and iOS</li>
+        <li>Sources, with several accounts per site</li>
+        <li>Folders, search, similar documents</li>
+        <li>Importing PDFs, one by one or a whole folder</li>
+        <li>Recovery key, saved as a PDF</li>
+        <li>English and French, light and dark</li>
+      </ul>
     </div>
-    <p class="facts">Desktop, Android and iOS · English and French</p>
+    <div>
+      <h3>Not yet</h3>
+      <ul>
+        <li>Installers: you build it from source</li>
+        <li>A web version (the crypto doesn't run in browsers yet)</li>
+        <li>Runs on a schedule: you start them</li>
+        <li>Files other than PDF</li>
+        <li>Sharing a document with someone</li>
+      </ul>
+    </div>
   </div>
 
-  <div class="wide hero-shot">
-    <figure>
-      <img class="shot" src="assets/img/vault-home-expanded.webp" width="1600" height="1000"
-           alt="The Fyde vault on desktop: folders for Health, Housing, Taxes and Work, and the latest documents below them">
-      <figcaption>The vault on a laptop. Every screenshot on this page is the real app, rendered from sample data.</figcaption>
-    </figure>
-  </div>
+  <h3>Recently</h3>
+  <ul class="log">
+    <li><time datetime="2026-12-11">11 Dec</time> Delete your account from Settings</li>
+    <li><time datetime="2026-12-07">7 Dec</time> Import several files, or a whole folder</li>
+    <li><time datetime="2026-12-04">4 Dec</time> On desktop, let AI assistants on your computer search the vault, through a local MCP server</li>
+    <li><time datetime="2026-12-04">4 Dec</time> Export your sources to an encrypted file, and import them into a new vault</li>
+    <li><time datetime="2026-11-22">22 Nov</time> Each source shows how its last run went</li>
+    <li><time datetime="2026-11-21">21 Nov</time> Sources that need a real browser now run on Android and iOS</li>
+  </ul>
+  <p class="small"><a href="https://github.com/fyde-lab/application/commits/master">Full history on GitHub</a></p>
 
-  <div class="column">
-    <ul class="points">
-      <li>
-        <span class="tile t-housing"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-plug"/></svg></span>
-        <div><strong>It fetches documents for you.</strong>
-          <p>Connect your energy supplier, your health insurer or the tax office once. Fyde signs in from your device, finds what's new and files it.</p></div>
-      </li>
-      <li>
-        <span class="tile t-work"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-lock"/></svg></span>
-        <div><strong>Only your devices can read them.</strong>
-          <p>Documents are encrypted before they leave your phone or computer. The server relays ciphertext and nothing else.</p></div>
-      </li>
-      <li>
-        <span class="tile t-health"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sync"/></svg></span>
-        <div><strong>Same vault everywhere, even offline.</strong>
-          <p>Your phone, tablet and computer each keep a full local copy, synced in the background.</p></div>
-      </li>
-    </ul>
-  </div>
+  <p class="warn">
+    Please don't keep the only copy of an important document in Fyde yet. An update may still ask
+    you to start a new vault.
+  </p>
+</section>
 
-  <div class="column" style="padding-top: 56px">
-    <section>
-      <h2>A filing cabinet that reads</h2>
-      <p>
-        You arrange documents in your own folders. Each one opens as a short card with what you
-        came for: the amount, the due date, the reference. The PDF is one tap away.
-      </p>
-      <p>
-        Search runs on your device, inside the documents' text. There's no index on a server to
-        search, because the server can't read anything. Each document also lists the ones most
-        like it, which is handy for tidying up a year of payslips in one go.
-      </p>
-      <div class="phones">
-        <figure><img class="shot" src="assets/img/vault-home-compact.webp" width="640" height="1385" loading="lazy" alt="The vault on a phone, with colour-coded folders"></figure>
-        <figure><img class="shot" src="assets/img/vault-document-compact.webp" width="640" height="1385" loading="lazy" alt="A document's card: an EDF bill of €84.23, filed in Housing › Energy"></figure>
-        <figure><img class="shot" src="assets/img/vault-search-compact.webp" width="640" height="1385" loading="lazy" alt="Search results for 'bill', with the matching words highlighted"></figure>
-      </div>
-    </section>
-
-    <section id="sources">
-      <h2>Sources</h2>
-      <div class="split">
-        <div>
-          <p>
-            A source is a website Fyde knows how to collect from: an energy supplier, a mobile
-            operator, a bank, Ameli, impots.gouv. You give it your login for that site and pick
-            the folder its documents go into.
-          </p>
-          <p>
-            Runs happen on your device, not on our server. You can watch one step by step and
-            stop it whenever you like. Your logins are encrypted with the rest of the vault.
-          </p>
-        </div>
-        <figure>
-          <img class="shot" src="assets/img/sources-tab-fetching-compact.webp" width="640" height="1385" loading="lazy" alt="A source run in progress">
-        </figure>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <h2>What our server sees</h2>
-      <p>
-        The app has a page that lists this, word for word. We'd rather you read it before signing
-        up than after.
-      </p>
-      <div class="ledger">
-        <div>
-          <h3>Never</h3>
-          <ul>
-            <li>what your documents say</li>
-            <li>their names, amounts or folders</li>
-            <li>your logins for your sources</li>
-            <li>your password or recovery kit</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Does</h3>
-          <ul>
-            <li>your username and plan</li>
-            <li>how much encrypted data you store</li>
-            <li>when you upload and sync</li>
-            <li>your devices' names</li>
-            <li>which sources you turn on</li>
-          </ul>
-        </div>
-      </div>
-      <p>
-        Sign-in uses <a href="https://datatracker.ietf.org/doc/rfc9807/">OPAQUE</a>, so your
-        password, or anything equivalent to it, never reaches us. A 24-word recovery kit gets you
-        back in if you forget it. Lose both and nobody can open the vault, us included.
-      </p>
-    </section>
-
-    <section id="get-it">
-      <h2>Getting Fyde</h2>
-      <div class="note">
-        <strong>Fyde is a work in progress.</strong> Things can break, including your vault, and
-        an update may ask you to start over. Don't keep the only copy of an important document in
-        it yet.
-      </div>
-      <p>
-        There are no packaged releases yet, so you build it yourself.
-        <a href="https://nixos.org/download/">Nix</a> brings the JDK, the Rust toolchain and the
-        native libraries:
-      </p>
+<section class="prose" id="build">
+  <h2>Build it</h2>
+  <p>
+    You need <a href="https://nixos.org/download/">Nix</a>, which brings the JDK, the Rust
+    toolchain and the native libraries:
+  </p>
 <pre><code>git clone https://github.com/fyde-lab/application.git
 cd application
 nix-shell
 
-<span class="c"># desktop installer: .deb, .dmg or .msi</span>
+<span class="c"># desktop: .deb, .dmg or .msi</span>
 ./gradlew :desktopApp:packageDistributionForCurrentOS
-
-<span class="c"># Android APK</span>
+<span class="c"># Android: an APK</span>
 ./gradlew :androidApp:assembleRelease</code></pre>
-      <p class="muted">
-        iOS builds from Xcode on a Mac. There is no web version: the encryption engine doesn't run
-        in browsers yet.
-      </p>
-    </section>
+  <p>
+    iOS builds from Xcode on a Mac. Release builds talk to the hosted server; to use your own, add
+    <code>-Pfyde.serverUrl=https://your.server</code>.
+  </p>
+</section>
 
-    <section id="code">
-      <p class="overline">Source code</p>
-      <h2>Everything is on GitHub</h2>
-      <p>
-        The app, the Rust library it runs on and the server are all open source, under the
-        <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>.
-      </p>
-      <table class="repos">
-        <tr><td><a href="https://github.com/fyde-lab/application">application</a></td>
-            <td>The app for desktop, Android and iOS, in Kotlin and Compose Multiplatform.</td></tr>
-        <tr><td><a href="https://github.com/fyde-lab/sdk">sdk</a></td>
-            <td>The Rust library behind it: accounts, encryption, sync, local search, sources.</td></tr>
-        <tr><td><a href="https://github.com/fyde-lab/server">server</a></td>
-            <td>The gRPC server that relays encrypted events between your devices.</td></tr>
-      </table>
-      <p>Bug reports and pull requests are welcome.</p>
-    </section>
+<section class="prose" id="code">
+  <h2>Source</h2>
+  <p>Everything is AGPL v3.</p>
+  <dl class="repos">
+    <dt><a href="https://github.com/fyde-lab/application">fyde-lab/application</a></dt>
+    <dd>The app: Kotlin and Compose Multiplatform, one codebase for desktop, Android and iOS.</dd>
+    <dt><a href="https://github.com/fyde-lab/sdk">fyde-lab/sdk</a></dt>
+    <dd>The Rust library under it: accounts, encryption, sync, on-device search and models, sources. Use it to build your own client.</dd>
+    <dt><a href="https://github.com/fyde-lab/server">fyde-lab/server</a></dt>
+    <dd>The gRPC server, Rust and Postgres. It relays and stores encrypted events.</dd>
+  </dl>
+  <p>
+    Issues and pull requests are welcome. If a site you use is missing as a source, open an issue
+    and say which one.
+  </p>
+</section>
 
-    <section id="faq">
-      <h2>Questions</h2>
-      <details>
-        <summary>Is it free?</summary>
-        <p>The code is, and you can build and run every part of it yourself. Our server has a
-        free plan, limited in sources, devices and storage.</p>
-      </details>
-      <details>
-        <summary>Can I run my own server?</summary>
-        <p>Yes. The server is a Rust binary and a Postgres database. Build the app with
-        <code>-Pfyde.serverUrl=https://your.server</code> and it talks to yours instead of ours.</p>
-      </details>
-      <details>
-        <summary>What happens if I forget my password?</summary>
-        <p>Use your recovery kit, a 24-word key you can save as a PDF from the app's settings. Without
-        either, the vault can't be opened. We can't reset it for you: we never had the key.</p>
-      </details>
-      <details>
-        <summary>Which files can I add?</summary>
-        <p>PDFs, for now. Scanned PDFs are read with OCR on your device, so they're searchable too.</p>
-      </details>
-      <details>
-        <summary>Which websites can it collect from?</summary>
-        <p>The app lists them when you add a source. The first ones are French services (Ameli,
-        impots.gouv, energy suppliers), because that's where the project started.</p>
-      </details>
-    </section>
-  </div>
 </main>
 
 <footer>
-  <div class="column row">
-    <span>Fyde · <a href="https://github.com/fyde-lab">source code</a></span>
-    <span><a href="https://github.com/fyde-lab/application/issues">Report a bug</a></span>
-  </div>
+  <img src="assets/fyde-logo.svg" alt="" width="18" height="18">
+  <span>Fyde · AGPL v3 · this page is in <a href="https://github.com/fyde-lab/website">fyde-lab/website</a></span>
 </footer>
 
 </body>
