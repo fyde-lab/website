@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fyde · your documents, under seal</title>
-<meta name="description" content="Fyde is an open-source document vault. It fetches your bills, payslips and statements by itself, encrypts them on your own devices and keeps them in sync.">
+<meta name="description" content="Fyde is a document vault with an open-source app. It fetches your bills, payslips and statements by itself, encrypts them on your own devices and keeps them in sync.">
 <link rel="icon" href="assets/fyde-logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/public_sans_regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -26,18 +26,18 @@
   <nav>
     <a class="optional" href="#sources">Sources</a>
     <a class="optional" href="#privacy">Privacy</a>
-    <a href="https://github.com/fyde-lab">GitHub</a>
+    <a href="https://github.com/fyde-lab/application">GitHub</a>
   </nav>
 </header>
 
 <main>
   <div class="column intro">
-    <p class="tags"><span>Open source</span><span>End-to-end encrypted</span><span>Local-first</span></p>
+    <p class="tags"><span>Open-source app</span><span>End-to-end encrypted</span><span>Local-first</span></p>
     <h1>Your documents, under seal.</h1>
     <p class="lede">
       Fyde is a document vault for the paperwork that piles up on a dozen websites: bills,
       payslips, insurance refunds, tax notices. It goes and gets them for you, encrypts them on
-      your own devices and keeps them in sync. The code is open, all of it.
+      your own devices and keeps them in sync. The app is open source, so you can check that for yourself.
     </p>
     <div class="actions">
       <a class="button primary" href="#get-it">Build it from source</a>
@@ -107,11 +107,6 @@
           <p>
             Runs happen on your device, not on our server. You can watch one step by step and
             stop it whenever you like. Your logins are encrypted with the rest of the vault.
-          </p>
-          <p>
-            Each source is a small Lua script in
-            <a href="https://github.com/fyde-lab/scripts">fyde-lab/scripts</a>. If the site you
-            need isn't there yet, you can write one.
           </p>
         </div>
         <figure>
@@ -183,40 +178,24 @@ nix-shell
 
     <section id="code">
       <p class="overline">Source code</p>
-      <h2>Everything is on GitHub</h2>
+      <h2>The app is on GitHub</h2>
       <p>
-        The app, the server and the library between them are all public. If you want to build
-        your own client, a backup script or a CLI, start with the SDK: it's the same code the app
-        runs on.
+        The app for desktop, Android and iOS is open source, in Kotlin and Compose Multiplatform.
+        It's the part that holds your key and does the encrypting, so it's the part you should be
+        able to read. The server isn't open source; it only ever receives ciphertext.
       </p>
-      <table class="repos">
-        <tr><td><a href="https://github.com/fyde-lab/application">application</a></td>
-            <td>The app for desktop, Android and iOS, in Kotlin and Compose Multiplatform.</td></tr>
-        <tr><td><a href="https://github.com/fyde-lab/sdk">sdk</a></td>
-            <td>The Rust library behind it: accounts, encryption, sync, local search, sources.</td></tr>
-        <tr><td><a href="https://github.com/fyde-lab/server">server</a></td>
-            <td>The gRPC server that relays encrypted events between your devices.</td></tr>
-        <tr><td><a href="https://github.com/fyde-lab/scripts">scripts</a></td>
-            <td>One Lua script per source. The easiest place to contribute.</td></tr>
-      </table>
-      <p>The SDK isn't on crates.io yet. Depend on it from git:</p>
-<pre><code><span class="c"># Cargo.toml</span>
-[dependencies]
-fyde-sdk = { git = "https://github.com/fyde-lab/sdk.git" }</code></pre>
-      <p>Bug reports, scripts and pull requests are welcome.</p>
+      <p>
+        <a href="https://github.com/fyde-lab/application">github.com/fyde-lab/application</a>
+      </p>
+      <p>Bug reports and pull requests are welcome.</p>
     </section>
 
     <section id="faq">
       <h2>Questions</h2>
       <details>
         <summary>Is it free?</summary>
-        <p>The code is, and you can build and run every part of it yourself. The hosted server has
-        a free plan, limited in sources, devices and storage.</p>
-      </details>
-      <details>
-        <summary>Can I run my own server?</summary>
-        <p>Yes. The server is a single Rust binary and a Postgres database. Build the app with
-        <code>-Pfyde.serverUrl=https://your.server</code> and it talks to yours instead of ours.</p>
+        <p>The app is open source and you can build it yourself. The server has a free plan,
+        limited in sources, devices and storage.</p>
       </details>
       <details>
         <summary>What happens if I forget my password?</summary>
@@ -229,9 +208,8 @@ fyde-sdk = { git = "https://github.com/fyde-lab/sdk.git" }</code></pre>
       </details>
       <details>
         <summary>Which websites can it collect from?</summary>
-        <p>Whatever has a script in <a href="https://github.com/fyde-lab/scripts">fyde-lab/scripts</a>.
-        The project started with French services (Ameli, impots.gouv, energy suppliers), and
-        anyone can add another one.</p>
+        <p>The app lists them when you add a source. The first ones are French services (Ameli,
+        impots.gouv, energy suppliers), because that's where the project started.</p>
       </details>
     </section>
   </div>
@@ -239,7 +217,7 @@ fyde-sdk = { git = "https://github.com/fyde-lab/sdk.git" }</code></pre>
 
 <footer>
   <div class="column row">
-    <span>Fyde · built in the open by <a href="https://github.com/fyde-lab">fyde-lab</a></span>
+    <span>Fyde · <a href="https://github.com/fyde-lab/application">the app's source code</a></span>
     <span><a href="https://github.com/fyde-lab/application/issues">Report a bug</a></span>
   </div>
 </footer>
