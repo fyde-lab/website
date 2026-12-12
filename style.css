@@ -363,7 +363,6 @@ footer { border-top: 1px solid var(--border); padding: 56px 0 32px; font-size: 1
 }
 .included li { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: var(--text); }
 .included svg { width: 18px; height: 18px; color: var(--primary); }
-.fine.center { text-align: center; margin-top: 18px; }
 @media (max-width: 900px) {
   .plans { grid-template-columns: 1fr; gap: 28px; max-width: 520px; }
   .included { justify-content: flex-start; }
