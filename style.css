@@ -319,11 +319,6 @@ footer { border-top: 1px solid var(--border); padding: 56px 0 32px; font-size: 1
   box-shadow: var(--shadow-lg);
 }
 .plan.featured:hover { border-color: var(--primary); }
-.badge {
-  position: absolute; top: -12px; left: 28px; padding: 5px 11px; border-radius: 999px;
-  font: 600 11px/1 var(--font); letter-spacing: 0.6px; text-transform: uppercase;
-  background: var(--primary); color: var(--onp);
-}
 .plan-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
 .plan-head .tile { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--cbg); color: var(--ci); }
 .plan-head .tile svg { width: 22px; height: 22px; }
