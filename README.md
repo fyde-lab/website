@@ -4,6 +4,7 @@ The landing page for [Fyde](https://github.com/fyde-lab/application): one static
 one stylesheet. No framework, no build step, no tracking.
 
 ```sh
+nix-shell                # or direnv: Python and cwebp
 python3 -m http.server   # then open http://localhost:8000
 ```
 
@@ -16,7 +17,8 @@ Any static host works (GitHub Pages, Netlify, an nginx folder).
 - **Fonts**: Public Sans and IBM Plex Mono, the files the app bundles.
 - **Logo**: `application/design/kit/fyde-logo.svg`.
 - **Screenshots**: `application/design/current/screens/`, the app's real screens rendered from
-  sample data, resized to WebP. Re-export them when the app's look changes.
+  sample data, resized to WebP (`cwebp -q 86 -resize 1600 0 in.png -o assets/img/out.webp`, 640
+  wide for phone screens). Re-export them when the app's look changes.
 
 Keep the copy factual: every claim on the page should be true of the app as it ships today.
 
