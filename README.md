@@ -19,3 +19,12 @@ Any static host works (GitHub Pages, Netlify, an nginx folder).
   sample data, resized to WebP. Re-export them when the app's look changes.
 
 Keep the copy factual: every claim on the page should be true of the app as it ships today.
+
+## License
+
+The website's code and text are licensed under the
+[GNU General Public License v3.0 or later](LICENSE).
+
+The bundled fonts keep their own license, the SIL Open Font License 1.1: Public Sans
+(U.S. General Services Administration, https://github.com/uswds/public-sans) and IBM Plex Mono
+(IBM, https://github.com/IBM/plex).
