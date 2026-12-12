@@ -280,3 +280,36 @@ footer { border-top: 1px solid var(--border); padding: 56px 0 32px; font-size: 1
 .legal { color: var(--muted); margin-top: 48px; }
 .legal::before { content: ""; display: block; height: 1px; background: var(--border); margin-bottom: 20px; }
 @media (max-width: 600px) { .platforms .sep { display: none; } .platforms { gap: 10px 18px; } }
+
+/* ---------- Pricing ---------- */
+/* The billing switch is two radios: no script, the page shows one period's prices at a time. */
+.billing {
+  display: inline-flex; gap: 4px; margin: 0 0 32px; padding: 4px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.billing input { position: absolute; opacity: 0; pointer-events: none; }
+.billing label {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border-radius: 5px; font: 500 14px/1 var(--font); color: var(--muted); cursor: pointer;
+}
+.billing input:checked + label { background: var(--pwash); color: var(--primary); }
+.billing input:focus-visible + label { outline: 2px solid var(--primary); outline-offset: 2px; }
+.save { font-size: 12px; color: var(--ok); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.plan {
+  display: flex; flex-direction: column; padding: 28px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+}
+.plan h3 { font-size: 18px; margin-bottom: 14px; }
+.price { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
+.amount { font-size: 40px; line-height: 1; letter-spacing: -0.8px; font-weight: 600; }
+.per { font-size: 15px; color: var(--muted); }
+.plan .note { font-size: 14px; color: var(--muted); margin: 0 0 22px; min-height: 1.6em; }
+.plan ul { list-style: none; padding: 20px 0 0; margin: 0; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.plan li { font-size: 15px; color: var(--muted); }
+.plan li strong { color: var(--text); font-weight: 600; }
+.pricing .y { display: none; }
+.pricing:has(#bill-year:checked) .y { display: revert; }
+.pricing:has(#bill-year:checked) .m { display: none; }
+.pricing:has(#bill-year:checked) .price.y { display: flex; }
+@media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
