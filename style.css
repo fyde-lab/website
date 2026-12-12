@@ -222,7 +222,7 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0 0 6px; }
 @media (max-width: 960px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .gallery { gap: 12px; } .gallery figure { padding: 10px 10px 12px; } }
 
-/* ---------- Privacy (always dark) ---------- */
+/* ---------- Ethics (always dark) ---------- */
 .dark {
   background: var(--d-bg); color: var(--d-text);
   padding: 104px 0;
@@ -231,20 +231,13 @@ h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0 0 6px; }
 .dark .eyebrow { color: var(--d-primary); }
 .dark .section-lede { color: var(--d-muted); }
 .dark a { color: var(--d-primary); }
-.ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-.ledger .col { background: var(--d-surface); border: 1px solid var(--d-border); border-radius: 12px; padding: 28px; }
-.ledger h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 16px; }
-.ledger .never h3 { color: var(--d-ok); }
-.ledger .sees h3 { color: var(--d-muted); }
-.ledger ul { list-style: none; margin: 0; padding: 0; }
-.ledger li { padding: 11px 0; border-top: 1px solid var(--d-border); font-size: 15.5px; }
-.ledger .sees li { color: var(--d-muted); }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.facts > div { padding: 24px 28px; border-radius: 12px; background: var(--d-elevated); }
-.facts h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; }
-.facts h3 svg { color: var(--d-primary); }
-.facts p { margin: 0; font-size: 15px; color: var(--d-muted); }
-@media (max-width: 760px) { .ledger, .facts { grid-template-columns: 1fr; } .dark { padding: 80px 0; } }
+.ethics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ethics > div { padding: 26px 28px; border-radius: 12px; background: var(--d-surface); border: 1px solid var(--d-border); }
+.ethics h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin-bottom: 10px; }
+.ethics h3 svg { color: var(--d-primary); flex: none; }
+.ethics p { margin: 0; font-size: 15px; color: var(--d-muted); }
+@media (max-width: 960px) { .ethics { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ethics { grid-template-columns: 1fr; } .dark { padding: 80px 0; } }
 
 /* ---------- Build ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 56px; align-items: center; }

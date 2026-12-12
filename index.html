@@ -39,7 +39,7 @@
   <a class="brand" href="./"><img src="assets/fyde-logo.svg" alt="" width="28" height="28">Fyde</a>
   <nav>
     <a class="opt" href="#how">How it works</a>
-    <a class="opt" href="#privacy">Privacy</a>
+    <a class="opt" href="#ethics">Ethics</a>
     <a class="opt" href="#build">Build it</a>
     <a class="nav-gh" href="https://github.com/fyde-lab"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
   </nav>
@@ -123,42 +123,36 @@
   </div>
 </section>
 
-<section class="dark" id="privacy">
+<section class="dark" id="ethics">
   <div class="wrap">
-    <p class="eyebrow">Privacy</p>
-    <h2>What the server can see</h2>
-    <p class="section-lede">The app lists this on its own page, in these words. Encryption happens before anything leaves your device.</p>
+    <p class="eyebrow">Ethics</p>
+    <h2>What Fyde will and won't do</h2>
+    <p class="section-lede">Most of these are not promises: they follow from how it's built, and the code is there to check them.</p>
 
-    <div class="ledger">
-      <div class="col never">
-        <h3><svg aria-hidden="true"><use href="#i-eye-off"/></svg>It never sees</h3>
-        <ul>
-          <li>what your documents say</li>
-          <li>their names, amounts and folders</li>
-          <li>the logins you give your sources</li>
-          <li>your password, or your recovery key</li>
-        </ul>
-      </div>
-      <div class="col sees">
-        <h3><svg aria-hidden="true"><use href="#i-server"/></svg>It does see</h3>
-        <ul>
-          <li>your username and your plan</li>
-          <li>how much encrypted data you store</li>
-          <li>when you upload and sync</li>
-          <li>the names of your signed-in devices</li>
-          <li>which sources you turned on, not their logins</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="facts">
+    <div class="ethics">
       <div>
-        <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>Your password is never sent</h3>
-        <p>You sign in with <a href="https://datatracker.ietf.org/doc/rfc9807/">OPAQUE</a>, which proves you know your password without sending it.</p>
+        <h3><svg aria-hidden="true"><use href="#i-lock"/></svg>Your papers stay yours</h3>
+        <p>Documents are encrypted on your device before they're sent. The server can't read them, so it can't sell, mine or hand over what they say.</p>
       </div>
       <div>
-        <h3><svg aria-hidden="true"><use href="#i-lock"/></svg>A recovery key, and no back door</h3>
-        <p>24 words, saved as a PDF, bring the vault back if you forget the password. Lose both and nobody can open it.</p>
+        <h3><svg aria-hidden="true"><use href="#i-eye-off"/></svg>No ads, no tracking</h3>
+        <p>No analytics in the app, no cookies on this site. The one thing sent on its own is a source's run report, tied to no account, so a broken source gets fixed.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-scan"/></svg>AI that stays on your device</h3>
+        <p>Reading scans, sorting and search run on small models on your device. Your documents are never sent to an AI service.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-shield"/></svg>No back door</h3>
+        <p>Your password is never sent (<a href="https://datatracker.ietf.org/doc/rfc9807/">OPAQUE</a>). A 24-word recovery key is the only way back in: lose both and nobody can open the vault, us included.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-server"/></svg>Free to leave</h3>
+        <p>Delete your account from the app and the server erases it. Your sources export to an encrypted file, and you can run your own server.</p>
+      </div>
+      <div>
+        <h3><svg aria-hidden="true"><use href="#i-github"/></svg>Free software</h3>
+        <p>Every part is AGPL v3: anyone can read it, run it and change it, and a hosted copy must share its changes too.</p>
       </div>
     </div>
   </div>
@@ -230,7 +224,7 @@ nix-shell
       <div>
         <h4>Project</h4>
         <a href="#how">How it works</a>
-        <a href="#privacy">Privacy</a>
+        <a href="#ethics">Ethics</a>
         <a href="#build">Build it</a>
       </div>
       <div>
