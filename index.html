@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fyde · your documents, under seal</title>
-<meta name="description" content="Fyde is a document vault with an open-source app. It fetches your bills, payslips and statements by itself, encrypts them on your own devices and keeps them in sync.">
+<meta name="description" content="Fyde is an open-source document vault. It fetches your bills, payslips and statements by itself, encrypts them on your own devices and keeps them in sync.">
 <link rel="icon" href="assets/fyde-logo.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/public_sans_regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -26,18 +26,18 @@
   <nav>
     <a class="optional" href="#sources">Sources</a>
     <a class="optional" href="#privacy">Privacy</a>
-    <a href="https://github.com/fyde-lab/application">GitHub</a>
+    <a href="https://github.com/fyde-lab">GitHub</a>
   </nav>
 </header>
 
 <main>
   <div class="column intro">
-    <p class="tags"><span>Open-source app</span><span>End-to-end encrypted</span><span>Local-first</span></p>
+    <p class="tags"><span>Open source</span><span>End-to-end encrypted</span><span>Local-first</span></p>
     <h1>Your documents, under seal.</h1>
     <p class="lede">
       Fyde is a document vault for the paperwork that piles up on a dozen websites: bills,
       payslips, insurance refunds, tax notices. It goes and gets them for you, encrypts them on
-      your own devices and keeps them in sync. The app is open source, so you can check that for yourself.
+      your own devices and keeps them in sync. All of it is open source, so you can check that for yourself.
     </p>
     <div class="actions">
       <a class="button primary" href="#get-it">Build it from source</a>
@@ -178,17 +178,19 @@ nix-shell
 
     <section id="code">
       <p class="overline">Source code</p>
-      <h2>The app is on GitHub</h2>
+      <h2>Everything is on GitHub</h2>
       <p>
-        The app for desktop, Android and iOS, and the Rust library it runs on, are open source
-        under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>. They hold your
-        key and do the encrypting, so they're the parts you should be able to read. The server
-        isn't open source; it only ever receives ciphertext.
+        The app, the Rust library it runs on and the server are all open source, under the
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL v3</a>.
       </p>
-      <p>
-        <a href="https://github.com/fyde-lab/application">github.com/fyde-lab/application</a><br>
-        <a href="https://github.com/fyde-lab/sdk">github.com/fyde-lab/sdk</a>
-      </p>
+      <table class="repos">
+        <tr><td><a href="https://github.com/fyde-lab/application">application</a></td>
+            <td>The app for desktop, Android and iOS, in Kotlin and Compose Multiplatform.</td></tr>
+        <tr><td><a href="https://github.com/fyde-lab/sdk">sdk</a></td>
+            <td>The Rust library behind it: accounts, encryption, sync, local search, sources.</td></tr>
+        <tr><td><a href="https://github.com/fyde-lab/server">server</a></td>
+            <td>The gRPC server that relays encrypted events between your devices.</td></tr>
+      </table>
       <p>Bug reports and pull requests are welcome.</p>
     </section>
 
@@ -196,8 +198,13 @@ nix-shell
       <h2>Questions</h2>
       <details>
         <summary>Is it free?</summary>
-        <p>The app is open source and you can build it yourself. The server has a free plan,
-        limited in sources, devices and storage.</p>
+        <p>The code is, and you can build and run every part of it yourself. Our server has a
+        free plan, limited in sources, devices and storage.</p>
+      </details>
+      <details>
+        <summary>Can I run my own server?</summary>
+        <p>Yes. The server is a Rust binary and a Postgres database. Build the app with
+        <code>-Pfyde.serverUrl=https://your.server</code> and it talks to yours instead of ours.</p>
       </details>
       <details>
         <summary>What happens if I forget my password?</summary>
@@ -219,7 +226,7 @@ nix-shell
 
 <footer>
   <div class="column row">
-    <span>Fyde · <a href="https://github.com/fyde-lab/application">the app's source code</a></span>
+    <span>Fyde · <a href="https://github.com/fyde-lab">source code</a></span>
     <span><a href="https://github.com/fyde-lab/application/issues">Report a bug</a></span>
   </div>
 </footer>
