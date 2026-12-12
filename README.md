@@ -23,7 +23,7 @@ Keep the copy factual: every claim on the page should be true of the app as it s
 ## License
 
 The website's code and text are licensed under the
-[GNU General Public License v3.0 or later](LICENSE).
+[GNU Affero General Public License v3.0 or later](LICENSE).
 
 The bundled fonts keep their own license, the SIL Open Font License 1.1: Public Sans
 (U.S. General Services Administration, https://github.com/uswds/public-sans) and IBM Plex Mono
