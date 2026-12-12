@@ -323,7 +323,6 @@ footer { border-top: 1px solid var(--border); padding: 56px 0 32px; font-size: 1
 .plan-head .tile { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--cbg); color: var(--ci); }
 .plan-head .tile svg { width: 22px; height: 22px; }
 .plan h3 { font-size: 18px; margin: 0; }
-.plan .tag { font-size: 14px; color: var(--muted); margin: 0; }
 
 .price { display: grid; }
 .price p { display: flex; align-items: baseline; gap: 10px; margin: 0; }
